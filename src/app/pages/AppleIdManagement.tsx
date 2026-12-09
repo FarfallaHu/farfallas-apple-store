@@ -17,6 +17,9 @@ export function AppleIdManagement() {
   // Get all unique Apple IDs sorted
   const appleIds = Object.keys(productsByAppleId).sort();
 
+  // Products handed down to others (not linked to personal Apple IDs)
+  const handedDownProducts = products.filter((product) => !product.appleId && product.handedTo);
+
   return (
     <div className="min-h-screen pt-24 pb-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
@@ -81,6 +84,56 @@ export function AppleIdManagement() {
                 </div>
               );
             })}
+            {handedDownProducts.length > 0 && (
+              <div className="border-t border-[#d2d2d7] pt-8">
+                <div className="mb-6">
+                  <h2 className="text-2xl font-semibold text-[#1d1d1f] mb-1">
+                    Passed On
+                  </h2>
+                  <p className="text-sm text-[#86868b]">
+                    {handedDownProducts.length} {handedDownProducts.length === 1 ? 'device' : 'devices'} currently in use by family / friends
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                  {handedDownProducts.map((product) => (
+                    <Link
+                      key={product.id}
+                      href={`/product/${product.id}`}
+                      className="group"
+                    >
+                      <div className="flex flex-col">
+                        <div className="relative aspect-square mb-3 overflow-hidden rounded-xl bg-white">
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          />
+                          {product.handedTo && (
+                            <span className="absolute top-2 left-2 bg-amber-50/90 border border-amber-200/70 text-amber-700 text-[10px] font-medium px-2 py-0.5 rounded-full">
+                              With {product.handedTo}
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="font-semibold text-[#1d1d1f] text-sm mb-1 group-hover:text-[#0066cc] transition-colors">
+                          {product.name}
+                        </h3>
+                        {product.specs && (
+                          <p className="text-xs text-[#86868b] mb-1">
+                            {product.specs}
+                          </p>
+                        )}
+                        {product.purchaseDate && (
+                          <p className="text-xs text-[#86868b]">
+                            {product.purchaseDate}
+                          </p>
+                        )}
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
 

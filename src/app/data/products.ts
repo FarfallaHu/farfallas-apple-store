@@ -3,6 +3,8 @@ import pinkIphone from '../assets/iphone15-pink.png';
 import iPadMiniPink from '../assets/ipad-mini-pink.png';
 import thunderbolt4Cable from '../assets/thunderbolt4-cable.png';
 import thunderbolt5Cable from '../assets/thunderbolt5-cable.png';
+import iPadProM4Black from '../assets/ipad-pro-13-m4-black.jpg';
+import iPhoneDuoWhite from '../assets/iphone-duo-white.jpg';
 
 // Product images from Unsplash
 const appleWatchPink = 'https://images.unsplash.com/photo-1560863185-a4f6199b5768?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxBcHBsZSUyMFdhdGNoJTIwcGluayUyMHNwb3J0JTIwbG9vcHxlbnwxfHx8fDE3Nzk0MTkxOTh8MA&ixlib=rb-4.1.0&q=80&w=1080';
@@ -21,17 +23,30 @@ export interface Product {
   specs?: string;
   purchaseDate?: string;
   appleId?: string;
+  handedTo?: string;
+  highlights?: string[];
+  detailedSpecs?: { label: string; value: string }[];
 }
 
 export const products: Product[] = [
   {
-    id: '3',
-    name: 'iPad Pro 12.9" (5th Gen)',
+    id: '18',
+    name: 'iPhone Duo',
+    category: 'iPhone',
+    description: 'The largest iPhone display ever. In a thin, foldable design.',
+    image: iPhoneDuoWhite,
+    specs: 'Star White • 256GB',
+    purchaseDate: '2026',
+    appleId: '469-en'
+  },
+  {
+    id: '17',
+    name: 'iPad Pro 13" (M4)',
     category: 'iPad',
-    description: 'Your next computer is not a computer.',
-    image: iPadProSilver,
-    specs: 'M1 • 256GB • Silver',
-    purchaseDate: 'Mar 2023',
+    description: 'Thinpossible. Outrageously fast M4 performance.',
+    image: iPadProM4Black,
+    specs: 'M4 • 512GB • Space Black',
+    purchaseDate: '2026',
     appleId: 'fhu-en'
   },
   {
@@ -60,8 +75,17 @@ export const products: Product[] = [
     category: 'Accessories',
     description: 'Fast. Versatile. Beautifully braided.',
     image: thunderbolt4Cable,
-    specs: 'USB-C • 1.8m • Black',
-    purchaseDate: '2023'
+    specs: 'USB-C • 1.8m • Up to 40Gb/s • 100W • DisplayPort (HBR3)',
+    purchaseDate: '2023',
+    highlights: ['40Gb/s', '100W Power', 'DP HBR3', '1.8m'],
+    detailedSpecs: [
+      { label: 'Thunderbolt / USB 4', value: 'Up to 40Gb/s' },
+      { label: 'USB 3 Data', value: 'Up to 10Gb/s' },
+      { label: 'Power Delivery', value: 'Up to 100W' },
+      { label: 'Video Output', value: 'DisplayPort (HBR3)' },
+      { label: 'Daisy-Chain', value: 'Up to 6 Thunderbolt devices' },
+      { label: 'Length & Design', value: '1.8m • Black braided' }
+    ]
   },
   {
     id: '7',
@@ -129,8 +153,17 @@ export const products: Product[] = [
     category: 'Accessories',
     description: 'Blazing fast. Professional grade.',
     image: thunderbolt5Cable,
-    specs: 'USB-C • 1m • Black',
-    purchaseDate: '2024'
+    specs: 'USB-C • 1m • Up to 120Gb/s • 240W • DisplayPort 2.1',
+    purchaseDate: '2024',
+    highlights: ['120Gb/s', '240W Power', 'DP 2.1', '1m'],
+    detailedSpecs: [
+      { label: 'Thunderbolt 5', value: 'Up to 120Gb/s (Bandwidth Boost)' },
+      { label: 'TB 3/4 & USB 4', value: 'Up to 80Gb/s' },
+      { label: 'USB 3 Data', value: 'Up to 10Gb/s' },
+      { label: 'Power Delivery', value: 'Up to 240W' },
+      { label: 'Video Output', value: 'DisplayPort 2.1 (UHBR20)' },
+      { label: 'Length & Design', value: '1m • Black braided' }
+    ]
   },
   {
     id: '14',
@@ -161,5 +194,15 @@ export const products: Product[] = [
     specs: 'Lightning • Model A2564',
     purchaseDate: 'Oct 2021',
     appleId: '469-en'
+  },
+  {
+    id: '3',
+    name: 'iPad Pro 12.9" (5th Gen)',
+    category: 'iPad',
+    description: 'Your next computer is not a computer.',
+    image: iPadProSilver,
+    specs: 'M1 • 256GB • Silver',
+    purchaseDate: 'Mar 2023',
+    handedTo: 'ZL'
   }
 ];

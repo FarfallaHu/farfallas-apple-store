@@ -1,7 +1,7 @@
 import React from 'react';
 import { useRoute, Link } from 'wouter';
 import { products } from '../data/products';
-import { ChevronLeft, Calendar, Cpu, HardDrive, ShieldCheck } from 'lucide-react';
+import { ChevronLeft, Calendar, Cpu, ShieldCheck, Users } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export function ProductDetail() {
@@ -85,13 +85,15 @@ export function ProductDetail() {
               </div>
               
                <div className="flex items-start gap-4">
-                <div className="p-3 bg-green-50 rounded-full text-green-600">
-                  <ShieldCheck className="w-6 h-6" />
+                <div className={`p-3 rounded-full ${product.handedTo ? 'bg-amber-50 text-amber-600' : 'bg-green-50 text-green-600'}`}>
+                  {product.handedTo ? <Users className="w-6 h-6" /> : <ShieldCheck className="w-6 h-6" />}
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900">Status</h3>
                   <p className="text-gray-600 mt-1">
-                    Active in your ecosystem
+                    {product.handedTo
+                      ? <>Passed on to <span className="font-medium text-gray-900">{product.handedTo}</span> (Archived in collection)</>
+                      : 'Active in your ecosystem'}
                   </p>
                 </div>
               </div>
@@ -99,11 +101,36 @@ export function ProductDetail() {
 
             <div className="w-full h-px bg-gray-200" />
             
+            {product.detailedSpecs && product.detailedSpecs.length > 0 && (
+              <div className="bg-[#f5f5f7] rounded-2xl p-6">
+                <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
+                  Technical Specifications
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {product.detailedSpecs.map((spec) => (
+                    <div key={spec.label} className="bg-white rounded-xl p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                      <p className="text-xs text-gray-500">{spec.label}</p>
+                      <p className="text-sm font-semibold text-[#1d1d1f] mt-0.5">{spec.value}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {product.appleId && (
               <div className="bg-[#f5f5f7] rounded-2xl p-6 text-center">
                   <p className="text-sm text-gray-500 mb-3">Linked Apple ID</p>
                   <div className="font-medium text-lg text-gray-800">
                       {product.appleId}
+                  </div>
+              </div>
+            )}
+
+            {!product.appleId && product.handedTo && (
+              <div className="bg-amber-50/60 border border-amber-200/60 rounded-2xl p-6 text-center">
+                  <p className="text-sm text-amber-700/80 mb-2">Current User</p>
+                  <div className="font-medium text-lg text-amber-900">
+                      {product.handedTo}
                   </div>
               </div>
             )}
